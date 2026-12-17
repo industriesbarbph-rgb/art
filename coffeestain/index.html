@@ -122,11 +122,12 @@ article{padding-bottom:24px}
 @keyframes ripple{0%,11.9%,19%,100%{opacity:0;transform:scale(1)}12%{opacity:.96;transform:scale(1.06)}18.9%{opacity:0;transform:scale(1.7)}}
 @keyframes spill{0%{opacity:0;transform:scale(.18)}3%{opacity:1}16%{opacity:1;transform:translateY(48%) scale(.85,1.25);animation-timing-function:cubic-bezier(.45,0,.95,.6)}27%,100%{opacity:1;transform:translateY(110vh)}}
 }
-#intro{position:fixed;inset:0;display:grid;place-items:center;background:#faf7f0}
+#intro{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#faf7f0}
 #intro p{font:normal clamp(27px,8vw,66px)/1.1 Georgia;letter-spacing:-.05em;margin:0;color:#30221b}
 @media(prefers-reduced-motion:no-preference){
 #intro p{animation:signature 1000ms ease-in-out both}
-@keyframes signature{0%,100%{opacity:0}17%,75%{opacity:1}}
+@keyframes signature{0%{opacity:0}25%,100%{opacity:1}}
+#intro small{font:14px/1.4 system-ui,sans-serif;color:#675548;text-align:center}
 }
 .designOffer{margin-top:clamp(16px,3.5vh,36px);padding-top:clamp(14px,2.6vh,26px);border-top:1px solid #61351f47}
 .credit{display:grid;align-items:center;font:clamp(18px,4.8vw,22px)/1.25 Georgia;color:#432614;text-wrap:balance}
@@ -180,7 +181,6 @@ article{padding-bottom:24px}
 <input id="contact" aria-label="Viber or WhatsApp number, or email address" aria-describedby="entryError" required maxlength="254" autocapitalize="none" spellcheck="false" placeholder="Viber, WhatsApp or email">
 <span id="entryError" role="alert" hidden>Enter an email or a mobile number with area or country code.</span>
 <button class="action" type="submit">Enter Gallery <span aria-hidden="true">→</span></button>
-<small>Barbara Collectives records your contact for gallery entry and to send the collection link if requested.</small>
 <noscript>Enable JavaScript to view the gallery.</noscript>
 </form>
 <aside class="designOffer" aria-label="Website design">
@@ -199,7 +199,7 @@ article{padding-bottom:24px}
 </div>
 
 </aside></div></div>
-<div id="intro" hidden><p>Barbara <em>Collectives</em></p></div>
+<div id="intro" hidden><p>Barbara <em>Collectives</em></p><small role="status">Opening the gallery…</small></div>
 <div id="gallery" hidden>
 
 <main><article>
@@ -295,22 +295,24 @@ access.onsubmit=async e=>{
   }
   button.disabled=true;errorBox.hidden=true;
   button.firstChild.nodeValue='Opening the gallery… ';
+  const entry=document.getElementById('entry'),intro=document.getElementById('intro');
+  entry.hidden=true;intro.hidden=false;
   try{
-    const result=await saveContact(value,'entry');
+    const [result]=await Promise.all([
+      saveContact(value,'entry'),
+      new Promise(resolve=>setTimeout(resolve,1000))
+    ]);
     if(result!=='Entry saved'&&result!=='Success')throw Error('Contact could not be saved');
     entered=true;enteredContact=value;collectionRequestsEnabled=result==='Entry saved';
     if(!collectionRequestsEnabled){requestButton.disabled=true;}
     contact.value='';clearInterval(creditTimer);
-    document.getElementById('entry').hidden=true;
-    const intro=document.getElementById('intro');intro.hidden=false;
-    setTimeout(()=>{
-      intro.remove();gallery.hidden=false;
-      const title=gallery.querySelector('h1');title.tabIndex=-1;title.focus({preventScroll:true});
-      window.scrollTo({top:0,behavior:'instant'});revealChat();
-    },1000);
+    intro.remove();gallery.hidden=false;
+    const title=gallery.querySelector('h1');title.tabIndex=-1;title.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'instant'});revealChat();
   }catch{
+    intro.hidden=true;entry.hidden=false;
     errorBox.hidden=false;errorBox.textContent='We couldn’t confirm your entry. Check your connection and try again.';
-    button.disabled=false;button.firstChild.nodeValue='Enter Gallery ';
+    button.disabled=false;button.firstChild.nodeValue='Enter Gallery ';contact.focus();
   }
 };
 requestButton.onclick=async()=>{
