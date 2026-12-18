@@ -145,7 +145,18 @@ access.onsubmit=async e=>{
   errorBox.hidden=false;errorBox.textContent='We couldn’t confirm your entry. Check your connection and try again.';gateButton.disabled=false;promptClose.disabled=false;gateButton.firstChild.nodeValue='Enter Gallery ';contact.focus();
  }
 };
-requestButton.onclick=async()=>{if(!entered||!collectionRequestsEnabled||requestButton.disabled)return;requestButton.disabled=true;requestStatus.textContent='Sending your request…';try{const result=await saveContact(enteredContact,'collection');if(result!=='Requested')throw Error('Request could not be confirmed');requestButton.textContent='Request received';requestStatus.textContent='We’ll send the collection link to the contact detail you provided.'}catch{requestStatus.textContent='We couldn’t confirm your request. Please try again.';requestButton.disabled=false}};
+async function saveCollectionRequest(value){
+ const result=await saveContact(value,'collection');
+ // Legacy phone cells may have been interpreted by Sheets as numbers.
+ // Only try the equivalent numeric display format when the first lookup explicitly failed.
+ if(result!=='Invalid'||value.includes('@'))return result;
+ const compact=value.replace(/[() .-]/g,'');
+ if(!/^\+?\d+$/.test(compact))return result;
+ const numeric=compact.replace(/^\+/,'').replace(/^0+(?=\d)/,'');
+ if(numeric===value||!/^\d{7,15}$/.test(numeric))return result;
+ return await saveContact(numeric,'collection');
+}
+requestButton.onclick=async()=>{if(!entered||!collectionRequestsEnabled||requestButton.disabled)return;requestButton.disabled=true;requestStatus.textContent='Sending your request…';try{const result=await saveCollectionRequest(enteredContact);if(result!=='Requested')throw Error('Request could not be confirmed');requestButton.textContent='Request received';requestStatus.textContent='We’ll send the collection link to the contact detail you provided.'}catch{requestStatus.textContent='We couldn’t confirm your request. Please try again.';requestButton.disabled=false}};
 const cart=document.getElementById('cart'),signature=document.getElementById('signature');document.getElementById('cartOpen').onclick=()=>visit('checkout');cart.querySelector('.close').onclick=cart.querySelector('.done').onclick=()=>cart.close();cart.querySelector('.cancel').onclick=()=>{signature.checked=false;cart.close()};
 const viewer=document.getElementById('zoom'),zoomImg=document.getElementById('zoomImage'),zoomToggle=document.getElementById('zoomToggle');
 function resetZoom(){zoomImg.classList.remove('enlarged');zoomToggle.setAttribute('aria-pressed','false');zoomToggle.textContent='Zoom in';viewer.scrollTop=0;viewer.scrollLeft=0}
