@@ -53,11 +53,15 @@ dialog{color:var(--ink);background:#301e15;border:1px solid var(--line);border-r
 #painting .note{font:22px/1.5 var(--serif);color:var(--ink)}
 #intro p em{font-weight:400;color:#e9cdb0}
 @media(max-width:680px){#entry{padding:30px 0 36px}.entry-menu{max-width:none}.entry-copy h1{font-size:clamp(48px,13vw,72px)}.gallery-menu{gap:7px}.gallery-menu button{font-size:12px;padding:9px 12px;min-height:38px}.gallery-menu button span{display:none}#entryPrompt{padding:21px}}
+
+/* Keep the entrance focused on the artwork title and navigation. */
+.entry-copy h1{margin:0 0 30px}
+@media(max-width:680px){.entry-copy h1{margin:8px 0 20px}}
 </style></head><body>
 <section id="entry"><div class="entry-grid">
-  <figure class="entry-art"><img src="dark-chocolate-detail.webp" width="474" height="1052" alt="Greed Line by Barbara: a slender white chocolate drip amid deep brown textured canvas"><figcaption>Finished artwork · Detail photograph</figcaption></figure>
-  <div class="entry-copy"><h1>Greed<br><em> Line</em></h1><p class="series">Coffee &amp; Chocolate series · 2025</p>
-    <p class="specs">Original abstract painting by Barbara · 24 × 36 inches</p>
+  <figure class="entry-art"><img src="dark-chocolate-detail.webp" width="474" height="1052" alt="Greed Line by Barbara: a slender white chocolate drip amid deep brown textured canvas"></figure>
+  <div class="entry-copy"><h1>Greed<br><em> Line</em></h1>
+    
     <nav class="entry-menu" aria-label="Gallery sections"><button type="button" data-destination="painting" class="section-button">About the Painting<span aria-hidden="true">→</span></button><button type="button" data-destination="artist" class="section-button">About the Artist<span aria-hidden="true">→</span></button><button type="button" data-destination="collection" class="section-button">About the Collection<span aria-hidden="true">→</span></button><button type="button" data-destination="checkout" class="primary">Proceed to Checkout<span aria-hidden="true">→</span></button></nav>
     
     <div class="site-credit"><p class="credit" id="credit">The artist behind the paintings is also the creator of this website.</p><p>Want this exact website or something uniquely yours?</p><div class="contact-links"><a aria-label="Chat on Viber" href="https://viber.me/639242433464" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7360bb" d="M12 1Q1 1 1 10.5Q1 19 6 20L6 24L10 20.8Q23 22 23 11Q23 1 12 1Z"/><path fill="white" d="M7.4 5.8c.5-.3 1.1-.2 1.4.3l1.4 2.5c.3.6-.1 1.1-.7 1.8-.4.4-.3.7 0 1.2.8 1.2 1.8 2.1 3.1 2.8.5.2.7.2 1-.2l.9-1c.3-.4.6-.4 1.1-.2l2.4 1.2c.5.2.6.7.4 1.3-.4 1.6-1.6 2.6-3.4 2.3-3.7-.6-8.3-5-9.1-8.7-.3-1.4.3-2.5 1.5-3.3Z"/><path d="M12 5q7 0 7 7M12 7q5 0 5 5M12 9q3 0 3 3" fill="none" stroke="white" stroke-linecap="round"/></svg></a><a aria-label="Chat on WhatsApp" href="https://wa.me/message/SIQX47256EZ5J1" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#159951" d="M1 23l1.6-5.5a11 11 0 1 1 4 4Z"/><path fill="white" d="M7.4 5.8c.5-.3 1.1-.2 1.4.3l1.4 2.5c.3.6-.1 1.1-.7 1.8-.4.4-.3.7 0 1.2.8 1.2 1.8 2.1 3.1 2.8.5.2.7.2 1-.2l.9-1c.3-.4.6-.4 1.1-.2l2.4 1.2c.5.2.6.7.4 1.3-.4 1.6-1.6 2.6-3.4 2.3-3.7-.6-8.3-5-9.1-8.7-.3-1.4.3-2.5 1.5-3.3Z"/></svg></a></div></div>
