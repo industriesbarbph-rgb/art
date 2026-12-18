@@ -73,6 +73,12 @@ dialog{color:var(--ink);background:#301e15;border:1px solid var(--line);border-r
 #painting .process-link{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c9a985}
 #painting .process-link:hover{color:var(--accent)}
 #early-coatings-photo{scroll-margin-top:1rem}
+/* Align the process photographs and captions on their shared centerlines. */
+.process-grid figure{display:flex;flex-direction:column;align-items:center;min-width:0}
+.process-grid .image-button{width:fit-content;max-width:100%;margin:0 auto}
+.process-grid .image-button img{width:auto;height:370px;max-width:100%;object-fit:contain;object-position:center;box-shadow:none;border:0;background:transparent}
+.process-grid figcaption{width:100%;text-align:center;margin-top:12px;line-height:1.45}
+@media(max-width:680px){.process-grid .image-button img{height:clamp(155px,calc(68vw - 34px),240px)}.process-grid figcaption{margin-top:10px;font-size:12px}}
 </style></head><body>
 <section id="entry"><div class="entry-grid">
   <figure class="entry-art"><img src="dark-chocolate-detail.webp" width="474" height="1052" alt="Detail of Greed Line, an abstract painting by Filipino artist Barbara: a slender white chocolate drip on deep brown textured canvas."></figure>
